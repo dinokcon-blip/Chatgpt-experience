@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131b">
+<title>ClipFlow — Clip workspace</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1017;--panel:#151a24;--panel2:#1b2230;--line:#293244;--text:#f3f5fa;--muted:#9ba6b8;--accent:#9de3c1;--accent2:#c5f3dd;--danger:#ff9b9b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% -10%,#203b3a 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:980px;margin:auto;padding:24px 16px 56px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:var(--accent);color:#10221b;display:grid;place-items:center;font-weight:900;font-size:20px}.brand h1{font-size:19px;margin:0;letter-spacing:-.5px}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}.pill{border:1px solid #355447;color:var(--accent2);background:#172a25;padding:6px 10px;border-radius:99px;font-size:12px}
+.hero{margin-bottom:22px}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}.hero h2{font-size:clamp(27px,6vw,39px);line-height:1.12;letter-spacing:-1.4px;margin:8px 0}.hero p{color:var(--muted);margin:0;max-width:580px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}.stat,.panel,.item{background:linear-gradient(145deg,var(--panel),#121721);border:1px solid var(--line);border-radius:17px}.stat{padding:14px}.stat b{display:block;font-size:25px;letter-spacing:-1px}.stat span{font-size:12px;color:var(--muted)}
+.layout{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.15fr);gap:15px;align-items:start}.panel{padding:17px}.panel h3{margin:0 0 14px;font-size:16px}.field{display:block;margin:12px 0}.field span{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input,.field textarea,.field select,.search{width:100%;border:1px solid var(--line);background:#0e131c;color:var(--text);border-radius:10px;padding:11px 12px;font:inherit;outline:none}.field textarea{min-height:76px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus,.search:focus{border-color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:11px;padding:11px 15px;background:var(--accent);color:#10221b;font-weight:800;font:inherit;cursor:pointer}.btn:hover{background:var(--accent2)}.btn.secondary{background:#242d3b;color:var(--text);border:1px solid var(--line)}.btn.small{font-size:12px;padding:7px 10px}.btn.danger{color:var(--danger)}.form-actions{display:flex;gap:8px;margin-top:14px}.form-actions .btn:first-child{flex:1}
+.list-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.list-head h3{margin:0}.search{margin-bottom:10px}.filters{display:flex;gap:7px;overflow:auto;padding-bottom:9px}.filter{white-space:nowrap;border:1px solid var(--line);background:transparent;color:var(--muted);padding:6px 10px;border-radius:99px;font:inherit;font-size:12px;cursor:pointer}.filter.active{background:#20372f;color:var(--accent2);border-color:#456b59}
+.cards{display:grid;gap:10px}.item{padding:14px}.item-top{display:flex;justify-content:space-between;gap:10px;align-items:start}.item h4{font-size:15px;margin:0 0 5px;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}.desc{color:#c4ccda;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}.tag{font-size:11px;padding:4px 8px;border-radius:99px;background:#252e3b;color:#c8d2e2;white-space:nowrap}.item-foot{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.actions{display:flex;gap:6px}.link{color:var(--accent2);font-size:12px;text-decoration:none}.empty{border:1px dashed #394457;border-radius:13px;padding:25px 15px;text-align:center;color:var(--muted);font-size:13px}.empty b{display:block;color:var(--text);margin-bottom:4px}.hint{font-size:11px;color:var(--muted);margin-top:12px}.footer{text-align:center;color:#788397;font-size:11px;margin-top:22px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.wrap{padding:18px 13px 40px}.stats{gap:8px}.stat{padding:11px}.stat b{font-size:22px}.panel{padding:14px}.pill{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">C</div><div><h1>ClipFlow</h1><p>Ruang kerja clipping kamu</p></div></div><span class="pill">Versi awal · 1.0</span></header>
+<section class="hero"><div class="eyebrow">Creator workspace</div><h2>Ide bagus jangan sampai<br>hilang begitu saja.</h2><p>Simpan momen podcast, timestamp, hook, dan caption. Pantau setiap klip dari ide sampai siap upload.</p></section>
+<section class="stats"><div class="stat"><b id="total">0</b><span>Total ide tersimpan</span></div><div class="stat"><b id="editing">0</b><span>Sedang dikerjakan</span></div><div class="stat"><b id="uploaded">0</b><span>Sudah di-upload</span></div></section>
+<main class="layout">
+<section class="panel"><h3 id="formTitle">＋ Tambahkan ide klip</h3><form id="clipForm">
+<label class="field"><span>Judul / topik klip *</span><input id="title" required maxlength="100" placeholder="Contoh: Kenapa orang takut gagal?"></label>
+<label class="field"><span>Link sumber video</span><input id="source" type="url" placeholder="https://youtube.com/..."></label>
+<div class="row"><label class="field"><span>Timestamp mulai</span><input id="start" placeholder="00:12:35"></label><label class="field"><span>Timestamp selesai</span><input id="end" placeholder="00:12:58"></label></div>
+<label class="field"><span>Hook on-screen</span><input id="hook" maxlength="120" placeholder="Kalimat pembuka yang bikin penasaran"></label>
+<label class="field"><span>Caption / catatan</span><textarea id="caption" placeholder="Tulis caption, hashtag, atau catatan editing..."></textarea></label>
+<label class="field"><span>Status</span><select id="status"><option value="Ide">Ide</option><option value="Editing">Editing</option><option value="Siap upload">Siap upload</option><option value="Sudah upload">Sudah upload</option></select></label>
+<div class="form-actions"><button class="btn" type="submit" id="saveBtn">Simpan ide klip</button><button class="btn secondary" type="button" id="cancelBtn" hidden>Batal</button></div>
+</form><p class="hint">Data disimpan di browser/perangkat ini. Untuk sementara, gunakan browser yang sama agar catatan tetap tersedia.</p></section>
+<section class="panel"><div class="list-head"><h3>Daftar klip</h3><span class="tag" id="shown">0 klip</span></div><input class="search" id="search" placeholder="Cari judul, hook, atau caption..."><div class="filters" id="filters"><button class="filter active" data-filter="Semua">Semua</button><button class="filter" data-filter="Ide">Ide</button><button class="filter" data-filter="Editing">Editing</button><button class="filter" data-filter="Siap upload">Siap upload</button><button class="filter" data-filter="Sudah upload">Sudah upload</button></div><div class="cards" id="cards"></div></section>
+</main><div class="footer">ClipFlow · Dibuat untuk membantu proses clipping kamu</div>
+</div>
+<script>
+const KEY='clipflow-items-v1';let items=[];let editingId=null;let activeFilter='Semua';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(){try{items=JSON.parse(localStorage.getItem(KEY)||'[]')}catch{items=[]}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(items));render()}
+function resetForm(){editingId=null;$('clipForm').reset();$('formTitle').textContent='＋ Tambahkan ide klip';$('saveBtn').textContent='Simpan ide klip';$('cancelBtn').hidden=true}
+function render(){
+ $('total').textContent=items.length;$('editing').textContent=items.filter(x=>x.status==='Editing').length;$('uploaded').textContent=items.filter(x=>x.status==='Sudah upload').length;
+ const q=$('search').value.trim().toLowerCase();const shown=items.filter(x=>(activeFilter==='Semua'||x.status===activeFilter)&&[x.title,x.hook,x.caption,x.source].join(' ').toLowerCase().includes(q));
+ $('shown').textContent=shown.length+' klip';
+ $('cards').innerHTML=shown.length?shown.slice().reverse().map(x=>`<article class="item"><div class="item-top"><div><h4>${esc(x.title)}</h4><div class="meta">${x.start||x.end?'<span>⏱ '+esc(x.start||'--')+' – '+esc(x.end||'--')+'</span>':''}<span>Ditambahkan ${new Date(x.created).toLocaleDateString('id-ID')}</span></div></div><span class="tag">${esc(x.status)}</span></div>${x.hook?'<p class="desc"><b>Hook:</b> '+esc(x.hook)+'</p>':''}${x.caption?'<p class="desc">'+esc(x.caption)+'</p>':''}<div class="item-foot">${x.source?'<a class="link" href="'+esc(x.source)+'" target="_blank" rel="noopener">Buka sumber ↗</a>':'<span class="meta">Belum ada link sumber</span>'}<div class="actions"><button class="btn secondary small" data-edit="${x.id}">Edit</button><button class="btn secondary small danger" data-delete="${x.id}">Hapus</button></div></div></article>`).join(''):'<div class="empty"><b>Belum ada klip di sini</b>Tambahkan ide pertama kamu melalui formulir.</div>';
+ document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter===activeFilter));
+}
+$('clipForm').addEventListener('submit',e=>{e.preventDefault();const old=items.find(x=>x.id===editingId);const item={id:editingId||String(Date.now()),title:$('title').value.trim(),source:$('source').value.trim(),start:$('start').value.trim(),end:$('end').value.trim(),hook:$('hook').value.trim(),caption:$('caption').value.trim(),status:$('status').value,created:old?.created||Date.now()};if(editingId)items=items.map(x=>x.id===editingId?item:x);else items.push(item);persist();resetForm()});
+$('cancelBtn').addEventListener('click',resetForm);$('search').addEventListener('input',render);
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(b){activeFilter=b.dataset.filter;render()}});
+$('cards').addEventListener('click',e=>{const edit=e.target.closest('[data-edit]');const del=e.target.closest('[data-delete]');if(edit){const x=items.find(v=>v.id===edit.dataset.edit);if(!x)return;editingId=x.id;['title','source','start','end','hook','caption','status'].forEach(k=>$(k).value=x[k]||'');$('formTitle').textContent='✎ Edit ide klip';$('saveBtn').textContent='Simpan perubahan';$('cancelBtn').hidden=false;window.scrollTo({top:0,behavior:'smooth'})}if(del){const x=items.find(v=>v.id===del.dataset.delete);if(x&&confirm('Hapus klip "'+x.title+'"?')){items=items.filter(v=>v.id!==x.id);persist();if(editingId===x.id)resetForm()}}});
+load();render();
+</script>
+</body>
+</html>
